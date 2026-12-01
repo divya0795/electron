@@ -142,7 +142,7 @@ Either a `Response` or a `Promise<Response>` can be returned.
 
 Example:
 
-```js
+```js @ts-expect-error=[44]
 const { app, net, protocol } = require('electron')
 
 const path = require('node:path')
@@ -185,7 +185,8 @@ app.whenReady().then(() => {
       return net.fetch('https://api.my-server.com/' + pathname, {
         method: req.method,
         headers: req.headers,
-        body: req.body
+        body: req.body,
+        duplex: 'half'
       })
     }
   })
