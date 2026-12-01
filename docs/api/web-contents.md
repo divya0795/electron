@@ -94,12 +94,14 @@ When communicating with the [Chrome DevTools Protocol](https://chromedevtools.gi
 it can be useful to lookup a WebContents instance based on its assigned TargetID.
 
 ```js
+const { webContents } = require('electron')
+
 async function lookupTargetId(browserWindow) {
   const wc = browserWindow.webContents
   await wc.debugger.attach('1.3')
   const { targetInfo } = await wc.debugger.sendCommand('Target.getTargetInfo')
   const { targetId } = targetInfo
-  const targetWebContents = await wc.fromDevToolsTargetId(targetId)
+  const targetWebContents = webContents.fromDevToolsTargetId(targetId)
 }
 ```
 
